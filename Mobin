@@ -1,0 +1,20 @@
+from telegram import Update
+from telegram.ext import ApplicationBuilder, CommandHandler, ContextTypes
+import asyncio
+import os
+
+TOKEN = os.getenv("BOT_TOKEN")
+
+async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    chat_id = update.effective_chat.id
+    await update.message.reply_text("شروع شد ❤️")
+    context.application.create_task(loop(chat_id, context))
+
+async def loop(chat_id, context):
+    while True:
+        await context.bot.send_message(chat_id=chat_id, text="ببخشید جانم خیلی دوست دارم 🥺")
+        await asyncio.sleep(60)
+
+app = ApplicationBuilder().token(TOKEN).build()
+app.add_handler(CommandHandler("start", start))
+app.run_polling()
